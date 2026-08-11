@@ -64,7 +64,8 @@ public final class Catalogo {
                     6.50, R.drawable.ic_paes, PAES),
 
             // Refeições
-            new Produto(7, "Hambúrguer Gourmet", "Pão brioche, blend artesanal, queijo e molho da casa.",
+            new Produto(7, "Hambúrguer Gourmet Especial",
+                    "Hambúrguer artesanal com queijo, cebola caramelizada e molho especial.",
                     26.90, R.drawable.ic_hamburguer, REFEICOES),
             new Produto(8, "Prato do Dia", "Arroz, feijão, guarnição e proteína do dia.",
                     22.90, R.drawable.ic_refeicoes, REFEICOES),

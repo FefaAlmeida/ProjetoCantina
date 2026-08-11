@@ -95,6 +95,12 @@
     <string name="pagamento_voucher_desc">Vale-refeição do SENAI</string>
     <string name="pagamento_confirmar">Confirmar pagamento</string>
     <string name="pagamento_escolha_forma">Escolha uma forma de pagamento</string>
+    <string name="pagamento_aviso_dinheiro">Pagamento em dinheiro deve ser realizado diretamente com o atendente da cantina.</string>
+    <string name="pagamento_resumo">RESUMO DO PEDIDO</string>
+    <string name="pagamento_itens">Itens</string>
+    <string name="pagamento_subtotal">Subtotal</string>
+    <string name="pagamento_taxa">Taxa</string>
+    <string name="pagamento_taxa_valor">R$ 0,00</string>
 
     <!-- ============ CONFIRMAÇÃO ============ -->
     <string name="pedido_realizado">Pedido realizado com sucesso!</string>

@@ -28,8 +28,7 @@ public class PagamentoActivity extends AppCompatActivity {
 
         Cabecalho.montar(this, true);
 
-        TextView txtTotal = findViewById(R.id.txtTotalPagamento);
-        txtTotal.setText(Carrinho.get().getTotalFormatado());
+        preencherResumo();
 
         View opcaoPix = findViewById(R.id.opcaoPix);
         View opcaoCartao = findViewById(R.id.opcaoCartao);
@@ -45,6 +44,21 @@ public class PagamentoActivity extends AppCompatActivity {
 
         MaterialButton btnConfirmar = findViewById(R.id.btnConfirmarPagamento);
         btnConfirmar.setOnClickListener(v -> confirmar());
+    }
+
+    /**
+     * O destaque do topo e o resumo do pedido saem do mesmo carrinho, para que
+     * o valor conferido aqui seja exatamente o que foi somado no carrinho.
+     */
+    private void preencherResumo() {
+        Carrinho carrinho = Carrinho.get();
+        String total = carrinho.getTotalFormatado();
+
+        ((TextView) findViewById(R.id.txtTotalPagamento)).setText(total);
+        ((TextView) findViewById(R.id.txtResumoItens))
+                .setText(String.valueOf(carrinho.getQuantidadeTotal()));
+        ((TextView) findViewById(R.id.txtResumoSubtotal)).setText(total);
+        ((TextView) findViewById(R.id.txtResumoTotal)).setText(total);
     }
 
     private void selecionar(View opcao) {
