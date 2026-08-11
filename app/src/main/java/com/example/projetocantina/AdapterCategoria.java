@@ -28,9 +28,11 @@ public class AdapterCategoria extends RecyclerView.Adapter<AdapterCategoria.MyVi
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         Categoria categoria = listaCategorias.get(position);
+
+        // Nomes ajustados para bater com o MyViewHolder abaixo:
         holder.titulo.setText(categoria.getTitulo());
-        holder.descricao.setText(categoria.getDescricao());
-        holder.imagem.setImageResource(categoria.getImagemResId());
+        holder.descricao.setText(categoria.getSubtitulo());
+        holder.imagem.setImageResource(categoria.getIconeResId());
     }
 
     @Override

@@ -13,55 +13,8 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- 1. BARRA SUPERIOR (HEADER) -->
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:background="#7A8B7B"
-            android:paddingHorizontal="16dp">
-
-            <ImageView
-                android:id="@+id/btnMenu"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_centerVertical="true"
-                android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="#FFFFFF" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:text="Cantina"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <!-- Notificação com Badge '3' -->
-            <FrameLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true">
-
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:src="@android:drawable/ic_popup_reminder"
-                    app:tint="#FFFFFF" />
-
-                <TextView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="top|end"
-                    android:background="@drawable/bg_badge"
-                    android:gravity="center"
-                    android:text="3"
-                    android:textColor="#FFFFFF"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </FrameLayout>
-        </RelativeLayout>
+        <!-- 1. BARRA SUPERIOR (HEADER REUTILIZÁVEL) -->
+        <include layout="@layout/include_header" />
 
         <!-- CONTEÚDO DA TELA -->
         <androidx.core.widget.NestedScrollView
@@ -75,42 +28,58 @@
                 android:padding="16dp">
 
                 <!-- 2. BANNER DE BEM-VINDO -->
-                <RelativeLayout
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp">
+                    android:layout_marginBottom="20dp"
+                    app:cardBackgroundColor="#FAF8F5"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
 
-                    <LinearLayout
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_toStartOf="@id/imgBannerSandwich"
-                        android:orientation="vertical">
+                        android:layout_height="120dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="0dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Bem-vindo(a)!"
-                            android:textColor="#4A564B"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@id/imgBannerSandwich"
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="Escolha sua categoria\ne faça seu pedido."
-                            android:textColor="#666666"
-                            android:textSize="14sp" />
-                    </LinearLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Bem-vindo(a)!"
+                                android:textColor="#3D4A3E"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
 
-                    <ImageView
-                        android:id="@+id/imgBannerSandwich"
-                        android:layout_width="110dp"
-                        android:layout_height="80dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:src="@android:drawable/ic_menu_gallery" />
-                </RelativeLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Escolha sua categoria\ne faça seu pedido."
+                                android:textColor="#666666"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <!-- IMAGEM DO BANNER -->
+                        <ImageView
+                            android:id="@+id/imgBannerSandwich"
+                            android:layout_width="160dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:scaleType="fitEnd"
+                            app:srcCompat="@drawable/ic_salgados"
+                            tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- 3. TÍTULO CATEGORIAS -->
                 <TextView
@@ -122,7 +91,7 @@
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
-                <!-- 4. RECYCLERVIEW (CONFIGURADA PARA EXIBIR A GRADE NO PREVIEW) -->
+                <!-- 4. RECYCLERVIEW DA GRADE DE CATEGORIAS -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvCategorias"
                     android:layout_width="match_parent"
@@ -130,8 +99,8 @@
                     android:nestedScrollingEnabled="false"
                     app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                     app:spanCount="3"
-                    tools:listitem="@layout/item_categoria"
-                    tools:itemCount="8" />
+                    tools:itemCount="8"
+                    tools:listitem="@layout/item_categoria" />
 
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
@@ -151,7 +120,7 @@
             android:layout_height="wrap_content"
             android:contentDescription="Carrinho"
             app:backgroundTint="#7A8B7B"
-            app:srcCompat="@android:drawable/ic_menu_compass"
+            app:srcCompat="@drawable/ic_carrinho"
             app:tint="#FFFFFF" />
 
         <TextView
