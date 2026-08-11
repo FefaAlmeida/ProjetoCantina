@@ -43,4 +43,14 @@
         ♙ Ambiente seguro: seus dados protegidos
     </string>
 
+    <!-- NOVOS TEXTOS DA TELA DE LOGIN (ADICIONADOS) -->
+    <string name="titulo_login">Acessar sua Conta</string>
+    <string name="subtitulo_login">Identifique-se para continuar:</string>
+    <string name="hint_usuario">Digite seu usuário</string>
+    <string name="hint_senha">Digite sua senha</string>
+    <string name="botao_entrar">ENTRAR</string>
+    <string name="esqueceu_senha">Esqueceu sua senha?</string>
+    <string name="cadastro">Não tem conta? Cadastre-se</string>
+    <string name="ambiente_seguro_login">Ambiente seguro e seus dados protegidos</string>
+
 </resources>
