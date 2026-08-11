@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".DetalhesProdutoActivity">
+
+    <include layout="@layout/include_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espacamento_tela">
+
+            <!-- ================= FOTO ================= -->
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgProdutoDetalhe"
+                android:layout_width="match_parent"
+                android:layout_height="190dp"
+                android:contentDescription="@string/desc_foto_produto"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ImagemProdutoArredondada"
+                tools:src="@drawable/paodequeijo" />
+
+            <!-- ================= IDENTIFICAÇÃO ================= -->
+
+            <TextView
+                android:id="@+id/txtNomeProduto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="@color/texto_principal"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                tools:text="Hambúrguer Gourmet" />
+
+            <TextView
+                android:id="@+id/txtDescricaoProduto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/texto_secundario"
+                android:textSize="13sp"
+                tools:text="Pão brioche, blend artesanal, queijo e molho da casa." />
+
+            <TextView
+                android:id="@+id/txtPrecoProduto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/verde_escuro"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                tools:text="R$ 26,90" />
+
+            <!-- ================= ADICIONAIS ================= -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/detalhe_personalize"
+                android:textColor="@color/texto_principal"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/checkBacon"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/bg_pesquisa"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/detalhe_bacon"
+                android:textColor="@color/texto_principal"
+                android:textSize="13sp"
+                app:buttonTint="@color/verde_principal" />
+
+            <CheckBox
+                android:id="@+id/checkOvo"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/bg_pesquisa"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/detalhe_ovo"
+                android:textColor="@color/texto_principal"
+                android:textSize="13sp"
+                app:buttonTint="@color/verde_principal" />
+
+            <CheckBox
+                android:id="@+id/checkCebola"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_pesquisa"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/detalhe_cebola"
+                android:textColor="@color/texto_principal"
+                android:textSize="13sp"
+                app:buttonTint="@color/verde_principal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdicionarCarrinho"
+                style="@style/BotaoPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="@string/detalhe_adicionar"
+                android:textSize="14sp"
+                app:cornerRadius="@dimen/raio_card" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

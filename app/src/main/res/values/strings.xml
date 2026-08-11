@@ -1,56 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <resources>
 
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
+    <string name="app_name">Cantina</string>
 
+    <!-- ============ LOGIN ============ -->
+    <string name="login_titulo">Bem-vindo!</string>
+    <string name="login_subtitulo">Entre na sua conta para continuar</string>
+    <string name="login_email">E-mail</string>
+    <string name="login_senha">Senha</string>
+    <string name="login_esqueceu_senha">Esqueceu a senha?</string>
+    <string name="login_entrar">Entrar</string>
+    <string name="login_sem_conta">Ainda não possui uma conta?</string>
+    <string name="login_cadastre_se">Cadastre-se</string>
+    <string name="login_erro_email">Informe seu e-mail</string>
+    <string name="login_erro_senha">Informe sua senha</string>
+
+    <!-- ============ CADASTRO ============ -->
+    <string name="cadastro_titulo">Cadastro</string>
+    <string name="cadastro_subtitulo">Crie sua conta para continuar</string>
+    <string name="cadastro_nome">Nome completo</string>
+    <string name="cadastro_email">E-mail</string>
+    <string name="cadastro_telefone">Telefone</string>
+    <string name="cadastro_senha">Senha</string>
+    <string name="cadastro_confirmar_senha">Confirmar senha</string>
+    <string name="cadastro_termos">Concordo com os Termos e Políticas</string>
+    <string name="cadastro_botao">Cadastrar</string>
+    <string name="cadastro_ja_tem_conta">Já possui uma conta?</string>
+    <string name="cadastro_faca_login">Faça login</string>
+    <string name="cadastro_erro_nome">Informe seu nome completo</string>
+    <string name="cadastro_erro_email">Informe um e-mail válido</string>
+    <string name="cadastro_erro_telefone">Informe seu telefone</string>
+    <string name="cadastro_erro_senha_curta">A senha precisa ter ao menos 6 caracteres</string>
+    <string name="cadastro_erro_senha_diferente">As senhas não conferem</string>
+    <string name="cadastro_erro_termos">Aceite os termos para continuar</string>
+    <string name="cadastro_sucesso">Conta criada! Faça login para continuar.</string>
+
+    <!-- ============ CATEGORIAS (tela inicial) ============ -->
+    <string name="categorias_bem_vindo">Bem-vindo(a)!</string>
+    <string name="categorias_chamada">Escolha sua categoria\ne faça seu pedido.</string>
+    <string name="categorias_titulo">Categorias</string>
+
+    <string name="categoria_promocoes">Promoções</string>
+    <string name="categoria_promocoes_desc">Ofertas especiais para você</string>
+    <string name="categoria_salgados">Salgados</string>
+    <string name="categoria_salgados_desc">Assados, fritos e lanches</string>
+    <string name="categoria_paes">Pães</string>
+    <string name="categoria_paes_desc">Fresquinhos e variados</string>
+    <string name="categoria_refeicoes">Refeições</string>
+    <string name="categoria_refeicoes_desc">Almoço e jantar completos</string>
+    <string name="categoria_bebidas_quentes">Bebidas Quentes</string>
+    <string name="categoria_bebidas_quentes_desc">Cafés, chás e achocolatados</string>
+    <string name="categoria_bebidas_geladas">Bebidas Geladas</string>
+    <string name="categoria_bebidas_geladas_desc">Sucos, refrigerantes e água</string>
+    <string name="categoria_sobremesas">Sobremesas</string>
+    <string name="categoria_sobremesas_desc">Doces para todos os momentos</string>
+    <string name="categoria_vegetariano">Vegetariano</string>
+    <string name="categoria_vegetariano_desc">Opções sem carne</string>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <string name="cardapio_pesquisar">Pesquisar produto…</string>
+    <string name="cardapio_subtitulo">Escolha o seu favorito e aproveite!</string>
+    <string name="cardapio_vazio">Nenhum produto encontrado.</string>
+    <string name="cardapio_adicionado">%1$s adicionado ao carrinho</string>
+
+    <!-- ============ DETALHES DO PRODUTO ============ -->
+    <string name="detalhe_personalize">Personalize seu pedido</string>
+    <string name="detalhe_bacon">Bacon extra (+ R$ 5,00)</string>
+    <string name="detalhe_ovo">Ovo frito (+ R$ 3,00)</string>
+    <string name="detalhe_cebola">Cebola roxa (grátis)</string>
+    <string name="detalhe_adicionar">Adicionar ao carrinho</string>
+    <!-- Versões curtas: viram a descrição da linha do carrinho ("Bacon extra, Ovo frito"). -->
+    <string name="detalhe_bacon_curto">Bacon extra</string>
+    <string name="detalhe_ovo_curto">Ovo frito</string>
+    <string name="detalhe_cebola_curto">Cebola roxa</string>
+
+    <!-- ============ CARRINHO ============ -->
+    <string name="carrinho_titulo">Carrinho de compras</string>
+    <string name="carrinho_subtitulo">Revise seus itens e avance para o pagamento.</string>
+    <string name="carrinho_vazio">Seu carrinho está vazio.</string>
+    <string name="carrinho_resumo">Resumo do pedido</string>
+    <string name="carrinho_subtotal">Subtotal: %1$s</string>
+    <string name="carrinho_total">TOTAL: %1$s</string>
+    <string name="carrinho_avancar">Avançar para pagamento</string>
+    <string name="carrinho_item_removido">%1$s removido do carrinho</string>
+
+    <!-- ============ PAGAMENTO ============ -->
+    <string name="pagamento_total">TOTAL</string>
+    <string name="pagamento_forma">FORMA DE PAGAMENTO</string>
+    <string name="pagamento_pix">Pix</string>
+    <string name="pagamento_pix_desc">Aprovação imediata</string>
+    <string name="pagamento_cartao">Cartão</string>
+    <string name="pagamento_cartao_desc">Crédito ou débito na retirada</string>
+    <string name="pagamento_voucher">Voucher</string>
+    <string name="pagamento_voucher_desc">Vale-refeição do SENAI</string>
+    <string name="pagamento_confirmar">Confirmar pagamento</string>
+    <string name="pagamento_escolha_forma">Escolha uma forma de pagamento</string>
+
+    <!-- ============ CONFIRMAÇÃO ============ -->
     <string name="pedido_realizado">Pedido realizado com sucesso!</string>
+    <string name="pedido_descricao">Seu pedido foi recebido e está sendo preparado com todo carinho.</string>
+    <string name="aguarde_senha">Aguarde sua senha ser chamada no balcão.</string>
+    <string name="senha_retirada">SUA SENHA PARA RETIRADA É:</string>
+    <string name="tempo_aproximado">Tempo de retirada aproximado</string>
+    <string name="tempo">10 – 15 min após a confirmação do pagamento.</string>
+    <string name="importante">Importante</string>
+    <string name="importante_descricao">Apresente sua senha no balcão para retirar seu pedido.</string>
+    <string name="novo_pedido">Novo pedido</string>
+    <string name="ambiente_seguro">Ambiente seguro: seus dados protegidos</string>
 
-    <string name="pedido_descricao">
-        Seu pedido foi recebido e está sendo preparado com todo carinho.
-    </string>
+    <!-- ============ MENU ============ -->
+    <string name="menu_sair">Sair da conta</string>
 
-    <string name="aguarde_senha">
-        Aguarde sua senha ser chamada no balcão.
-    </string>
-
-    <string name="senha_retirada">
-        SUA SENHA PARA RETIRADA É:
-    </string>
-
-    <string name="tempo_aproximado">
-        Tempo de retirada aproximado
-    </string>
-
-    <string name="tempo">
-        10 - 15 min após a confirmação do pagamento.
-    </string>
-
-    <string name="importante">
-        Importante
-    </string>
-
-    <string name="importante_descricao">
-        Apresente sua senha no balcão para retirar seu pedido.
-    </string>
-
-    <string name="novo_pedido">
-        NOVO PEDIDO
-    </string>
-
-    <string name="ambiente_seguro">
-        ♙ Ambiente seguro: seus dados protegidos
-    </string>
-
-    <!-- NOVOS TEXTOS DA TELA DE LOGIN (ADICIONADOS) -->
-    <string name="titulo_login">Acessar sua Conta</string>
-    <string name="subtitulo_login">Identifique-se para continuar:</string>
-    <string name="hint_usuario">Digite seu usuário</string>
-    <string name="hint_senha">Digite sua senha</string>
-    <string name="botao_entrar">ENTRAR</string>
-    <string name="esqueceu_senha">Esqueceu sua senha?</string>
-    <string name="cadastro">Não tem conta? Cadastre-se</string>
-    <string name="ambiente_seguro_login">Ambiente seguro e seus dados protegidos</string>
+    <!-- ============ DESCRIÇÕES DE ACESSIBILIDADE ============ -->
+    <string name="desc_logo">Logo da Cantina</string>
+    <string name="desc_menu">Abrir menu</string>
+    <string name="desc_voltar">Voltar</string>
+    <string name="desc_carrinho">Abrir carrinho</string>
+    <string name="desc_buscar">Buscar produto</string>
+    <string name="desc_foto_produto">Foto do produto</string>
+    <string name="desc_adicionar">Adicionar ao carrinho</string>
+    <string name="desc_aumentar">Aumentar quantidade</string>
+    <string name="desc_diminuir">Diminuir quantidade</string>
+    <string name="desc_remover">Remover item</string>
+    <string name="desc_ilustracao_sucesso">Ilustração de pedido concluído</string>
 
 </resources>

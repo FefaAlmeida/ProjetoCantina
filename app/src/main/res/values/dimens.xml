@@ -1,3 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="fab_margin">16dp</dimen>
+    <!-- Espaçamentos padrão das telas. -->
+    <dimen name="espacamento_tela">16dp</dimen>
+    <dimen name="espacamento_conteudo">20dp</dimen>
+    <dimen name="raio_card">14dp</dimen>
 </resources>

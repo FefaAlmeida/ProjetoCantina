@@ -1,28 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <resources>
 
-    <color name="verde_principal">#496B55</color>
-    <color name="verde_escuro">#3F604B</color>
-    <color name="verde_claro">#E7ECE6</color>
+    <!--
+      Paleta única do app. O verde e o creme foram extraídos da própria logo
+      (logo_cantina.png), por isso o app inteiro conversa com a marca.
+      Nenhuma tela deve declarar cor em hexadecimal: use sempre estes nomes.
+    -->
 
-    <color name="fundo">#F8F6F2</color>
+    <!-- ============ MARCA ============ -->
+    <color name="verde_principal">#6F7C66</color>
+    <color name="verde_escuro">#5A6653</color>
+    <color name="verde_claro">#E8EBE4</color>
+    <color name="creme">#F2E6CC</color>
+    <color name="creme_suave">#EFE9DF</color>
+    <color name="destaque">#C1613F</color>
+
+    <!-- ============ SUPERFÍCIES ============ -->
+    <color name="fundo">#FAF7F2</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_alt">#F4F2EC</color>
+    <color name="campo">#F4F4F4</color>
+    <color name="borda">#E3DED3</color>
+
+    <!-- ============ TEXTO ============ -->
+    <color name="texto_principal">#2C342A</color>
+    <color name="texto_secundario">#6B6B6B</color>
+    <color name="texto_terciario">#9D9D9D</color>
+
+    <!-- ============ NEUTROS ============ -->
     <color name="branco">#FFFFFF</color>
-
-    <color name="texto_principal">#30352F</color>
-    <color name="texto_secundario">#777777</color>
-
-    <color name="bege">#EDE8DE</color>
-    <?xml version="1.0" encoding="utf-8"?>
-
-        <color name="cantina_green">#6C7D64</color>
-        <color name="cantina_green_dark">#586751</color>
-        <color name="cantina_bg_light">#F5F2EC</color>
-        <color name="cantina_card_bg">#FAF8F5</color>
-        <color name="cantina_card_stroke">#E3DEC</color>
-        <color name="cantina_text_dark">#2C342A</color>
-        <color name="cantina_text_muted">#5A6856</color>
-        <color name="white">#FFFFFF</color>
-
 
 </resources>
