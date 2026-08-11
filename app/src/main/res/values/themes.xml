@@ -6,4 +6,8 @@
     </style>
 
     <style name="Theme.ProjetoCantina" parent="Base.Theme.ProjetoCantina" />
+    <style name="ImagemProdutoArredondada">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
 </resources>
