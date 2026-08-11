@@ -1,88 +1,54 @@
 package com.example.projetocantina;
 
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-
-import com.google.android.material.snackbar.Snackbar;
-
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-import android.view.View;
-
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-
-import com.example.projetocantina.databinding.ActivityMainBinding;
-
-import android.view.Menu;
-import android.view.MenuItem;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    private AppBarConfiguration appBarConfiguration;
-    private ActivityMainBinding binding;
+    private RecyclerView rvCategorias;
+    private AdapterCategoria adapterCategoria;
+    private List<Categoria> listaCategorias = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
 
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-        setSupportActionBar(binding.toolbar);
-
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-        appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
-        NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-
-        binding.fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAnchorView(R.id.fab)
-                        .setAction("Action", null).show();
-            }
-        });
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        int id = item.getItemId();
-
-        //noinspection SimplifiableIfStatement
-        if (id == R.id.action_settings) {
-            return true;
+        // Oculta a Action Bar padrão caso ela exista no seu tema
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
         }
 
-        return super.onOptionsItemSelected(item);
+        rvCategorias = findViewById(R.id.rvCategorias);
+
+        // Define a grade de 3 colunas para o RecyclerView
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 3);
+        rvCategorias.setLayoutManager(gridLayoutManager);
+
+        // Carrega os dados das categorias
+        carregarCategorias();
+
+        // Inicializa e conecta o Adapter
+        adapterCategoria = new AdapterCategoria(listaCategorias);
+        rvCategorias.setAdapter(adapterCategoria);
     }
 
-    @Override
-    public boolean onSupportNavigateUp() {
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-        return NavigationUI.navigateUp(navController, appBarConfiguration)
-                || super.onSupportNavigateUp();
+    private void carregarCategorias() {
+        // Ícone temporário do sistema
+        int iconePadrao = android.R.drawable.ic_menu_gallery;
+
+        listaCategorias.add(new Categoria("Lanches", "Sanduíches e porções", iconePadrao));
+        listaCategorias.add(new Categoria("Bebidas", "Sucos, cafés e mais", iconePadrao));
+        listaCategorias.add(new Categoria("Saladas", "Leves e saudáveis", iconePadrao));
+        listaCategorias.add(new Categoria("Sobremesas", "Doces para todos os momentos", iconePadrao));
+        listaCategorias.add(new Categoria("Pães", "Fresquinhos e variados", iconePadrao));
+        listaCategorias.add(new Categoria("Refeições", "Pratos completos e saborosos", iconePadrao));
+        listaCategorias.add(new Categoria("Vegetariano", "Opções sem carne", iconePadrao));
+        listaCategorias.add(new Categoria("Promoções", "Ofertas especiais para você", iconePadrao));
     }
 }
