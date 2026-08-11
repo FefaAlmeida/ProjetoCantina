@@ -1,9 +1,61 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.ProjetoCantina" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <!--
+      O app é claro por definição (todas as telas usam fundo creme e cabeçalho
+      verde), então o tema herda de Light e não de DayNight: assim o modo escuro
+      do sistema não deixa texto claro sobre fundo claro.
+    -->
+    <style name="Base.Theme.ProjetoCantina" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/verde_principal</item>
+        <item name="colorOnPrimary">@color/branco</item>
+        <item name="colorPrimaryContainer">@color/verde_claro</item>
+        <item name="colorOnPrimaryContainer">@color/verde_escuro</item>
+
+        <item name="colorSecondary">@color/verde_escuro</item>
+        <item name="colorOnSecondary">@color/branco</item>
+
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+        <item name="colorOutline">@color/borda</item>
+        <!-- O fundo creme vem do tema; nenhuma tela repinta o próprio root (evita overdraw). -->
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="android:windowBackground">@color/fundo</item>
+
+        <!-- Barra de status opaca: os cabeçalhos das telas encostam nela sem passar por baixo. -->
+        <item name="android:statusBarColor">@color/verde_escuro</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
     <style name="Theme.ProjetoCantina" parent="Base.Theme.ProjetoCantina" />
+
+    <!-- Cantos arredondados das fotos de produto (cardápio, carrinho e detalhes). -->
+    <style name="ImagemProdutoArredondada">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <!-- Campo de formulário arredondado, usado no login e no cadastro. -->
+    <style name="CampoFormulario" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/campo</item>
+        <item name="boxBackgroundMode">filled</item>
+        <item name="boxCornerRadiusTopStart">28dp</item>
+        <item name="boxCornerRadiusTopEnd">28dp</item>
+        <item name="boxCornerRadiusBottomStart">28dp</item>
+        <item name="boxCornerRadiusBottomEnd">28dp</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="startIconTint">@color/texto_terciario</item>
+        <item name="endIconTint">@color/texto_terciario</item>
+    </style>
+
+    <!-- Botão principal (verde, pílula) — login, cadastro, carrinho, pagamento. -->
+    <style name="BotaoPrincipal" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/verde_principal</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:textColor">@color/branco</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
 </resources>

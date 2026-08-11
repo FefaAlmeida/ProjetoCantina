@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".CardapioActivity">
+
+    <include layout="@layout/include_header" />
+
+    <!-- ================= BUSCA ================= -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginStart="@dimen/espacamento_conteudo"
+        android:layout_marginTop="@dimen/espacamento_tela"
+        android:layout_marginEnd="@dimen/espacamento_conteudo"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_pesquisa"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/edtPesquisa"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:autofillHints="name"
+            android:background="@android:color/transparent"
+            android:hint="@string/cardapio_pesquisar"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:paddingStart="14dp"
+            android:paddingEnd="6dp"
+            android:textColor="@color/texto_principal"
+            android:textColorHint="@color/texto_terciario"
+            android:textSize="13sp" />
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/desc_buscar"
+            android:padding="10dp"
+            android:src="@drawable/ic_search"
+            app:tint="@color/verde_principal" />
+
+    </LinearLayout>
+
+    <!-- ================= TÍTULO DA CATEGORIA ================= -->
+
+    <TextView
+        android:id="@+id/txtTituloCardapio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/verde_escuro"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="Salgados" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/cardapio_subtitulo"
+        android:textColor="@color/texto_secundario"
+        android:textSize="12sp" />
+
+    <!-- ================= LISTA ================= -->
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerProdutos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/espacamento_tela"
+            android:paddingEnd="@dimen/espacamento_tela"
+            android:paddingBottom="@dimen/espacamento_tela"
+            tools:listitem="@layout/item_produto" />
+
+        <TextView
+            android:id="@+id/txtCardapioVazio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/cardapio_vazio"
+            android:textColor="@color/texto_secundario"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,60 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cabeçalho único do app, usado por categorias, cardápio, detalhes, carrinho,
+  pagamento e confirmação. Quem decide se aparece o menu ou a seta de voltar é
+  a classe Cabecalho, para que todas as telas fiquem com a mesma altura, o mesmo
+  verde e o mesmo badge de carrinho.
+-->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cabecalho"
     android:layout_width="match_parent"
-    android:layout_height="70dp"
-    android:background="#7A8B7B"
-    android:paddingHorizontal="16dp">
+    android:layout_height="72dp"
+    android:background="@color/verde_principal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
 
-    <!-- Ícone de Menu -->
-    <ImageView
-        android:id="@+id/btnMenu"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+    <ImageButton
+        android:id="@+id/btnCabecalhoMenu"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_alignParentStart="true"
         android:layout_centerVertical="true"
-        android:src="@android:drawable/ic_menu_sort_by_size"
-        app:tint="#FFFFFF"
-        tools:ignore="ContentDescription" />
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_menu"
+        android:padding="10dp"
+        android:src="@drawable/ic_menu"
+        app:tint="@color/branco" />
 
-    <!-- Logo da Cantina -->
+    <ImageButton
+        android:id="@+id/btnCabecalhoVoltar"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_voltar"
+        android:padding="10dp"
+        android:src="@drawable/ic_voltar"
+        android:visibility="gone"
+        app:tint="@color/branco" />
+
     <ImageView
-        android:id="@+id/imgLogo"
+        android:id="@+id/imgCabecalhoLogo"
         android:layout_width="wrap_content"
-        android:layout_height="70dp"
+        android:layout_height="58dp"
         android:layout_centerInParent="true"
         android:adjustViewBounds="true"
-        app:srcCompat="@drawable/img_logo"
-        tools:ignore="ContentDescription" />
+        android:contentDescription="@string/desc_logo"
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo_cantina" />
 
-    <!-- Notificação com Badge '3' -->
     <FrameLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_alignParentEnd="true"
-        android:layout_centerVertical="true"
-        android:paddingTop="4dp"
-        android:paddingEnd="4dp">
+        android:layout_centerVertical="true">
 
-        <ImageView
-            android:id="@+id/btnNotificacao"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginEnd="4dp"
-            app:srcCompat="@drawable/ic_notificacao"
-            app:tint="#FFFFFF"
-            tools:ignore="ContentDescription" />
+        <ImageButton
+            android:id="@+id/btnCabecalhoCarrinho"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_carrinho"
+            android:padding="9dp"
+            android:src="@drawable/ic_carrinho"
+            app:tint="@color/branco" />
 
         <TextView
-            android:layout_width="16dp"
-            android:layout_height="16dp"
+            android:id="@+id/txtCabecalhoBadge"
+            android:layout_width="19dp"
+            android:layout_height="19dp"
             android:layout_gravity="top|end"
             android:background="@drawable/bg_badge"
             android:gravity="center"
-            android:text="3"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/branco"
             android:textSize="10sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:ignore="SmallSp"
+            tools:text="2"
+            tools:visibility="visible" />
+
     </FrameLayout>
+
 </RelativeLayout>
