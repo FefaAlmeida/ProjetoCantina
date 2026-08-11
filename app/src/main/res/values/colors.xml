@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <color name="verde_principal">#496B55</color>
+    <color name="verde_escuro">#3F604B</color>
+    <color name="verde_claro">#E7ECE6</color>
+
+    <color name="fundo">#F8F6F2</color>
+    <color name="branco">#FFFFFF</color>
+
+    <color name="texto_principal">#30352F</color>
+    <color name="texto_secundario">#777777</color>
+
+    <color name="bege">#EDE8DE</color>
+    <?xml version="1.0" encoding="utf-8"?>
+
+        <color name="cantina_green">#6C7D64</color>
+        <color name="cantina_green_dark">#586751</color>
+        <color name="cantina_bg_light">#F5F2EC</color>
+        <color name="cantina_card_bg">#FAF8F5</color>
+        <color name="cantina_card_stroke">#E3DEC</color>
+        <color name="cantina_text_dark">#2C342A</color>
+        <color name="cantina_text_muted">#5A6856</color>
+        <color name="white">#FFFFFF</color>
+
+
 </resources>

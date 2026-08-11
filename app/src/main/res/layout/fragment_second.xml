@@ -1,35 +1,361 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".SecondFragment">
+    android:orientation="vertical"
+    android:background="@color/fundo">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- ================================================= -->
+    <!-- CABEÇALHO                                         -->
+    <!-- ================================================= -->
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp">
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="@color/verde_principal">
 
-        <Button
-            android:id="@+id/button_second"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/previous"
-            app:layout_constraintBottom_toTopOf="@id/textview_second"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        <!-- MENU -->
 
         <TextView
-            android:id="@+id/textview_second"
-            android:layout_width="wrap_content"
+            android:layout_width="55dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="☰"
+            android:textColor="@color/branco"
+            android:textSize="29sp"
+            android:includeFontPadding="false" />
+
+        <!-- LOGO -->
+
+        <ImageView
+
+            android:layout_width="0dp"
+            android:layout_height="58dp"
+            android:layout_weight="1"
+            android:src="@drawable/logo_cantina"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:contentDescription="Logo da Cantina" />
+
+        <!-- CARRINHO -->
+
+        <TextView
+            android:layout_width="55dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="🛒"
+            android:textColor="@color/branco"
+            android:textSize="28sp"
+            android:includeFontPadding="false" />
+
+    </LinearLayout>
+
+
+    <!-- ================================================= -->
+    <!-- ÁREA PRINCIPAL                                    -->
+    <!-- ================================================= -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="13dp"
+        android:paddingEnd="13dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="8dp">
+
+
+        <!-- ================================================= -->
+        <!-- ILUSTRAÇÃO                                         -->
+        <!-- ================================================= -->
+
+        <ImageView
+            android:id="@+id/imgSucesso"
+            android:layout_width="220dp"
+            android:layout_height="175dp"
+            android:src="@drawable/ilustracao_sucesso"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:contentDescription="Pedido realizado com sucesso" />
+
+
+        <!-- ================================================= -->
+        <!-- TÍTULO                                             -->
+        <!-- ================================================= -->
+
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/lorem_ipsum"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/button_second" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.core.widget.NestedScrollView>
+            android:gravity="center"
+            android:text="@string/pedido_realizado"
+            android:textColor="@color/texto_principal"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false" />
+
+
+        <!-- ================================================= -->
+        <!-- DESCRIÇÃO                                          -->
+        <!-- ================================================= -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="7dp"
+            android:text="@string/pedido_descricao"
+            android:textColor="@color/texto_secundario"
+            android:textSize="13sp"
+            android:lineSpacingExtra="2dp"
+            android:includeFontPadding="false" />
+
+
+        <!-- ================================================= -->
+        <!-- AGUARDE                                            -->
+        <!-- ================================================= -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="9dp"
+            android:layout_marginBottom="12dp"
+            android:text="@string/aguarde_senha"
+            android:textColor="#777777"
+            android:textSize="12sp"
+            android:includeFontPadding="false" />
+
+
+        <!-- ================================================= -->
+        <!-- CARD DA SENHA                                      -->
+        <!-- ================================================= -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="205dp"
+            app:cardBackgroundColor="@color/verde_principal"
+            app:cardCornerRadius="13dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+
+                <!-- ÍCONE -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="▣"
+                    android:textColor="@color/branco"
+                    android:textSize="20sp"
+                    android:includeFontPadding="false" />
+
+
+                <!-- TEXTO -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/senha_retirada"
+                    android:textColor="@color/branco"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+
+                <!-- NÚMERO -->
+
+                <TextView
+                    android:id="@+id/textSenha"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="287"
+                    android:textColor="@color/branco"
+                    android:textSize="82sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+
+                <!-- LINHA -->
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#91A495" />
+
+
+                <!-- TEMPO -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:text="◷"
+                        android:textColor="@color/branco"
+                        android:textSize="26sp"
+                        android:includeFontPadding="false" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="8dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tempo_aproximado"
+                            android:textColor="@color/branco"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:includeFontPadding="false" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="@string/tempo"
+                            android:textColor="@color/branco"
+                            android:textSize="10sp"
+                            android:includeFontPadding="false" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <!-- ================================================= -->
+        <!-- IMPORTANTE                                        -->
+        <!-- ================================================= -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="#F3F0E9"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E3DED3"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="11dp"
+                    android:background="#E1DDD2"
+                    android:gravity="center"
+                    android:text="i"
+                    android:textColor="@color/verde_principal"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/importante"
+                        android:textColor="@color/verde_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:includeFontPadding="false" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/importante_descricao"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="10sp"
+                        android:includeFontPadding="false" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <!-- ================================================= -->
+        <!-- NOVO PEDIDO                                       -->
+        <!-- ================================================= -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNovoPedido"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="↻  NOVO PEDIDO"
+            android:textColor="@color/branco"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            app:backgroundTint="@color/verde_principal"
+            app:cornerRadius="9dp"
+            app:elevation="0dp" />
+
+
+        <!-- ================================================= -->
+        <!-- SEGURANÇA                                         -->
+        <!-- ================================================= -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_marginTop="5dp"
+            android:gravity="center"
+            android:text="@string/ambiente_seguro"
+            android:textColor="#999999"
+            android:textSize="9sp"
+            android:includeFontPadding="false" />
+
+    </LinearLayout>
+
+</LinearLayout>
