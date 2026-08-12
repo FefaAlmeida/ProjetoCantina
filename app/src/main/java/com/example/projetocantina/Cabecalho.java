@@ -82,6 +82,7 @@ public final class Cabecalho {
     }
 
     private static void sair(Activity activity) {
+        ContaLocal.get().sair();
         Carrinho.get().limpar();
         Intent intent = new Intent(activity, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

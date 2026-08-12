@@ -9,8 +9,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingBottom="32dp">
+        android:layout_height="wrap_content">
 
         <!-- ================= FAIXA VERDE SUPERIOR ================= -->
 
@@ -67,14 +66,16 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="38dp"
+            android:layout_marginTop="32dp"
             android:layout_marginEnd="24dp"
+            android:layout_marginBottom="32dp"
             app:cardBackgroundColor="@color/superficie"
             app:cardCornerRadius="30dp"
             app:cardElevation="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
+            app:layout_constraintTop_toTopOf="parent"
             app:strokeColor="@color/verde_principal"
             app:strokeWidth="2dp">
 
@@ -101,8 +102,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
                         android:background="@null"
+                        android:gravity="center_vertical"
                         android:hint="@string/login_email"
                         android:inputType="textEmailAddress"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
                         android:textColor="@color/texto_principal"
                         android:textColorHint="@color/texto_terciario"
                         android:textSize="13sp" />
@@ -122,8 +126,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
                         android:background="@null"
+                        android:gravity="center_vertical"
                         android:hint="@string/login_senha"
                         android:inputType="textPassword"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
                         android:textColor="@color/texto_principal"
                         android:textColorHint="@color/texto_terciario"
                         android:textSize="13sp" />

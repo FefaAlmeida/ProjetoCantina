@@ -15,9 +15,9 @@ import com.google.android.material.textfield.TextInputLayout;
 /**
  * Porta de entrada do app.
  *
- * <p>Ainda não há autenticação de verdade: a validação é só de formato, para
- * que o formulário se comporte como o usuário espera. A troca por uma chamada
- * de API acontece em {@link #autenticar()}.</p>
+ * <p>A autenticação é conferida contra {@link ContaLocal}, o cadastro em
+ * memória — não há backend nem persistência. A troca por uma chamada de API
+ * acontece em {@link #autenticar()}.</p>
  */
 public class LoginActivity extends AppCompatActivity {
 
@@ -47,6 +47,21 @@ public class LoginActivity extends AppCompatActivity {
 
     private void autenticar() {
         if (!validar()) {
+            return;
+        }
+
+        String email = String.valueOf(etEmail.getText());
+        String senha = String.valueOf(etSenha.getText());
+
+        ContaLocal contas = ContaLocal.get();
+        if (!contas.existe(email)) {
+            tilEmail.setError(getString(R.string.login_erro_conta_inexistente));
+            etEmail.requestFocus();
+            return;
+        }
+        if (!contas.entrar(email, senha)) {
+            tilSenha.setError(getString(R.string.login_erro_senha_incorreta));
+            etSenha.requestFocus();
             return;
         }
 

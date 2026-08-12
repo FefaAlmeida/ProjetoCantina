@@ -1,5 +1,6 @@
 package com.example.projetocantina;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
@@ -14,8 +15,9 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 /**
- * Criação de conta. Como ainda não há backend, o cadastro válido apenas
- * devolve o usuário ao login com uma confirmação.
+ * Criação de conta. Como ainda não há backend, a conta é gravada em
+ * {@link ContaLocal} — só na memória — e o usuário já entra no app, sem
+ * precisar repetir as credenciais no login.
  */
 public class CadastroActivity extends AppCompatActivity {
 
@@ -68,7 +70,21 @@ public class CadastroActivity extends AppCompatActivity {
         if (!validar()) {
             return;
         }
-        Toast.makeText(this, R.string.cadastro_sucesso, Toast.LENGTH_LONG).show();
+
+        String nome = texto(etNome);
+        boolean criada = ContaLocal.get()
+                .cadastrar(nome, texto(etEmail), texto(etTelefone), texto(etSenha));
+        if (!criada) {
+            erro(tilEmail, R.string.cadastro_erro_email_em_uso);
+            return;
+        }
+
+        Toast.makeText(this, getString(R.string.cadastro_sucesso, nome), Toast.LENGTH_LONG).show();
+
+        // O cadastro já abriu a sessão: entra direto, sem passar de novo pelo login.
+        Intent intent = new Intent(this, CategoriasActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
         finish();
     }
 

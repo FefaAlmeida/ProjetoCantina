@@ -14,6 +14,8 @@
     <string name="login_cadastre_se">Cadastre-se</string>
     <string name="login_erro_email">Informe seu e-mail</string>
     <string name="login_erro_senha">Informe sua senha</string>
+    <string name="login_erro_conta_inexistente">Conta não encontrada. Cadastre-se para continuar.</string>
+    <string name="login_erro_senha_incorreta">Senha incorreta</string>
 
     <!-- ============ CADASTRO ============ -->
     <string name="cadastro_titulo">Cadastro</string>
@@ -33,7 +35,8 @@
     <string name="cadastro_erro_senha_curta">A senha precisa ter ao menos 6 caracteres</string>
     <string name="cadastro_erro_senha_diferente">As senhas não conferem</string>
     <string name="cadastro_erro_termos">Aceite os termos para continuar</string>
-    <string name="cadastro_sucesso">Conta criada! Faça login para continuar.</string>
+    <string name="cadastro_sucesso">Conta criada! Bem-vindo(a), %1$s.</string>
+    <string name="cadastro_erro_email_em_uso">Este e-mail já está cadastrado</string>
 
     <!-- ============ CATEGORIAS (tela inicial) ============ -->
     <string name="categorias_bem_vindo">Bem-vindo(a)!</string>
