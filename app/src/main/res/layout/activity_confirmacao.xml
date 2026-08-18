@@ -9,7 +9,7 @@
 
     <include layout="@layout/include_header" />
 
-    <!-- Rolável: com a ilustração, a senha e o aviso, o conteúdo não cabe em telas baixas. -->
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -57,7 +57,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="15dp"
                 android:gravity="center"
                 android:text="@string/aguarde_senha"
                 android:textColor="@color/texto_secundario"
@@ -143,7 +143,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 app:cardBackgroundColor="@color/superficie_alt"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp"
@@ -180,7 +180,7 @@
                 style="@style/BotaoPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="15dp"
                 android:text="@string/novo_pedido"
                 android:textSize="13sp"
                 app:cornerRadius="@dimen/raio_card" />

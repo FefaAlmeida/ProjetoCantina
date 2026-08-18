@@ -10,11 +10,6 @@ import androidx.appcompat.widget.PopupMenu;
 
 /**
  * Liga o cabeçalho de {@code include_header.xml} a uma tela.
- *
- * <p>Antes cada tela repetia o próprio cabeçalho — com verde, altura e botões
- * ligeiramente diferentes, e nenhum deles clicável. Aqui a montagem acontece
- * num lugar só: seta de voltar, menu e badge do carrinho passam a se comportar
- * igual em todas as telas.</p>
  */
 public final class Cabecalho {
 
@@ -23,7 +18,7 @@ public final class Cabecalho {
 
     /**
      * @param mostrarVoltar {@code true} nas telas internas (mostra a seta),
-     *                      {@code false} na tela inicial (mostra o menu).
+     *                      {@code false} na tela inicial (esconde a seta).
      */
     public static void montar(Activity activity, boolean mostrarVoltar) {
         ImageButton btnVoltar = activity.findViewById(R.id.btnCabecalhoVoltar);
@@ -36,13 +31,12 @@ public final class Cabecalho {
         }
 
         if (btnMenu != null) {
-            btnMenu.setVisibility(mostrarVoltar ? View.GONE : View.VISIBLE);
-            btnMenu.setOnClickListener(v -> abrirMenu(activity, v));
+            // Desativado: o menu fica sempre oculto
+            btnMenu.setVisibility(View.GONE);
         }
 
         if (btnCarrinho != null) {
             btnCarrinho.setOnClickListener(v -> {
-                // Estando já no carrinho, o botão não deve empilhar outra cópia da tela.
                 if (!(activity instanceof CarrinhoActivity)) {
                     activity.startActivity(new Intent(activity, CarrinhoActivity.class));
                 }

@@ -43,6 +43,30 @@ public class AdapterCategoria extends RecyclerView.Adapter<AdapterCategoria.MyVi
         holder.imagem.setImageResource(categoria.getIcone());
         holder.imagem.setContentDescription(holder.itemView.getContext().getString(categoria.getTitulo()));
 
+        // --- EQUILÍBRIO VISUAL DOS ÍCONES WEBP ---
+        String chave = categoria.getChave();
+
+        // Reset obrigatório da escala para conter falhas no reuso de views (RecyclerView)
+        holder.imagem.setScaleX(1.0f);
+        holder.imagem.setScaleY(1.0f);
+
+        // 1. Ícones muito pequenos/baixos (Sobremesas e Vegetariano) -> Zoom alto
+        if (Catalogo.SOBREMESAS.equals(chave) || Catalogo.VEGETARIANO.equals(chave)) {
+            holder.imagem.setScaleX(1.6f);
+            holder.imagem.setScaleY(1.6f);
+        }
+        // 2. Ícones médios (Salgados, Pães, Bebidas Quentes, Promoções) -> Zoom médio
+        else if (Catalogo.SALGADOS.equals(chave) || Catalogo.PAES.equals(chave)
+                || Catalogo.BEBIDAS_QUENTES.equals(chave) || Catalogo.PROMOCOES.equals(chave)) {
+            holder.imagem.setScaleX(1.3f);
+            holder.imagem.setScaleY(1.3f);
+        }
+        // 3. Ícones muito altos (Refeições e Bebidas Geladas) -> Redução leve
+        else if (Catalogo.REFEICOES.equals(chave) || Catalogo.BEBIDAS_GELADAS.equals(chave)) {
+            holder.imagem.setScaleX(0.85f);
+            holder.imagem.setScaleY(0.85f);
+        }
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onCategoriaClick(categoria);
