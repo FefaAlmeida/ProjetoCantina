@@ -16,7 +16,7 @@
         <View
             android:id="@+id/topBackground"
             android:layout_width="0dp"
-            android:layout_height="300dp"
+            android:layout_height="400dp"
             android:background="@color/verde_principal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

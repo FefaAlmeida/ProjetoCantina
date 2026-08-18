@@ -17,7 +17,7 @@
         <View
             android:id="@+id/topBackground"
             android:layout_width="0dp"
-            android:layout_height="210dp"
+            android:layout_height="270dp"
             android:background="@color/verde_principal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -39,9 +39,9 @@
 
         <ImageView
             android:id="@+id/imgLogo"
-            android:layout_width="180dp"
-            android:layout_height="110dp"
-            android:layout_marginTop="12dp"
+            android:layout_width="330dp"
+            android:layout_height="156dp"
+            android:layout_marginTop="30dp"
             android:contentDescription="@string/desc_logo"
             android:scaleType="fitCenter"
             android:src="@drawable/logo_cantina"
@@ -69,7 +69,7 @@
             android:layout_marginTop="2dp"
             android:text="@string/cadastro_subtitulo"
             android:textColor="@color/creme_suave"
-            android:textSize="12sp"
+            android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvWelcome" />

@@ -66,9 +66,11 @@
                         android:layout_height="match_parent"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
+                        android:layout_marginEnd="3dp"
+                        android:layout_marginBottom="16dp"
                         android:contentDescription="@null"
                         android:scaleType="fitEnd"
-                        app:srcCompat="@drawable/ic_hamburguer" />
+                        app:srcCompat="@drawable/ic_lanche_categoria" />
 
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>

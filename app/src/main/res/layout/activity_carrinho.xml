@@ -15,7 +15,7 @@
         android:layout_marginStart="@dimen/espacamento_conteudo"
         android:layout_marginTop="18dp"
         android:text="@string/carrinho_titulo"
-        android:textColor="@color/texto_principal"
+        android:textColor="@color/verde_escuro"
         android:textSize="22sp"
         android:textStyle="bold" />
 
